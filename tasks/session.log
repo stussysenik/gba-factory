@@ -1,0 +1,6 @@
+# Session Log
+
+2026-08-18T00:00:00Z | tokens=0 | attempts=0 | units=0 | session=init | Factory documents created. CLAUDE.md, AGENTS.md, FACTORY.md, AGENT-REASONING.md, EXECUTION-STYLE.md, PRODUCT.mdx.
+2026-08-18T00:01:00Z | tokens=0 | attempts=0 | units=0 | session=init | Design system tokens created. ds/tokens.json with Spider-Verse x Jet Set Radio palette.
+2026-08-18T00:02:00Z | tokens=0 | attempts=0 | units=0 | session=init | OpenSpec change opened: cpu-core. Proposal, spec, tasks written.
+2026-08-18T00:03:00Z | tokens=0 | attempts=0 | units=0 | session=student | CPU kernel implementation started. registers.ts, conditions.ts, barrel-shifter.ts, mmu.ts, cpu.ts, cpu-tests.ts.

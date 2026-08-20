@@ -1,0 +1,80 @@
+{
+  "version": "1.0.0",
+  "phase": "cpu-core",
+  "next": [
+    {
+      "id": "cpu-arm-instructions",
+      "name": "ARM instruction decoder and executor",
+      "file": "kernel/cpu/cpu.ts",
+      "status": "in-progress",
+      "gate": "cpu-tests.ts"
+    },
+    {
+      "id": "cpu-thumb-instructions",
+      "name": "Thumb instruction decoder and executor",
+      "file": "kernel/cpu/cpu.ts",
+      "status": "pending",
+      "gate": "cpu-tests.ts"
+    },
+    {
+      "id": "ppu-core",
+      "name": "PPU background and sprite rendering",
+      "file": "kernel/ppu/ppu.ts",
+      "status": "pending",
+      "gate": "ppu-tests.ts"
+    },
+    {
+      "id": "cartridge-rom",
+      "name": "ROM loading and save data",
+      "file": "kernel/cartridge/cartridge.ts",
+      "status": "pending",
+      "gate": "cartridge-tests.ts"
+    },
+    {
+      "id": "apu-core",
+      "name": "APU sound channels and mixing",
+      "file": "kernel/apu/apu.ts",
+      "status": "pending",
+      "gate": "apu-tests.ts"
+    },
+    {
+      "id": "dma-timers",
+      "name": "DMA channels and timers",
+      "file": "kernel/dma.ts",
+      "status": "pending",
+      "gate": "dma-tests.ts"
+    },
+    {
+      "id": "input",
+      "name": "Button input mapping",
+      "file": "kernel/input.ts",
+      "status": "pending",
+      "gate": "input-tests.ts"
+    },
+    {
+      "id": "ui-shell",
+      "name": "Spider-Verse x Jet Set Radio UI",
+      "file": "ui/chrome.ts",
+      "status": "pending",
+      "gate": "ui-tests.ts"
+    },
+    {
+      "id": "mod-system",
+      "name": "ROM patching and mod loading",
+      "file": "mods/patcher.ts",
+      "status": "pending",
+      "gate": "mod-tests.ts"
+    }
+  ],
+  "parked": [],
+  "gates": {
+    "cpu-tests": { "status": "pending", "last_run": null },
+    "ppu-tests": { "status": "pending", "last_run": null },
+    "apu-tests": { "status": "pending", "last_run": null },
+    "cartridge-tests": { "status": "pending", "last_run": null },
+    "dma-tests": { "status": "pending", "last_run": null },
+    "input-tests": { "status": "pending", "last_run": null },
+    "ui-tests": { "status": "pending", "last_run": null },
+    "mod-tests": { "status": "pending", "last_run": null }
+  }
+}

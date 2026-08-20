@@ -1,0 +1,169 @@
+# PRODUCT.mdx — GBA Factory
+
+> Live source of truth. Thesis, canon, evidence, decisions, roadmap, journey, falsifiers, open gates.
+
+## Thesis
+
+A Game Boy Advance emulator with a mod ecosystem, wrapped in a Spider-Verse × Jet Set Radio visual identity. The emulator is cycle-accurate where it matters, fast where it doesn't. The mod platform lets the community transform games — texture packs, code patches, total conversions. The ecosystem competes with the feel of early SEGA games and the platform dynamics of Roblox.
+
+## The User
+
+- **The nostalgic gamer** — wants to play GBA games on their machine, with enhancements
+- **The modder** — wants to hack ROMs, create texture packs, share modifications
+- **The creator** — wants to build on top of GBA games the way Roblox creators build on Roblox
+- **The preservationist** — wants GBA games to live forever, with enhancements
+
+## The Product
+
+### Core: GBA Emulator
+- ARM7TDMI CPU (ARM + Thumb instruction sets)
+- PPU (modes 0-5, sprites, windows, effects)
+- APU (4 channels + DMA audio)
+- DMA (4 channels, immediate + H-blank + V-blank)
+- Timers (4 timers, cascadable)
+- Cartridge (ROM, SRAM, EEPROM, Flash)
+
+### Visual Identity: Spider-Verse × Jet Set Radio
+- Cel-shaded interface with bold black outlines
+- Halftone dot patterns for shadows and transitions
+- Kinetic energy — motion lines, impact frames, smear frames
+- Street culture aesthetics — graffiti, spray-paint, urban vibrancy
+- Saturated primaries (red/blue/purple) with neon accents (green/pink/orange)
+- Neutral chrome so the emulator screen is the hero
+
+### Mod System
+- ROM loading and patching (IPS, UPS, BPS)
+- Texture replacement (tile/sprite/sprite sheet extraction and injection)
+- Code injection (ARM/Thumb hook points)
+- Shader pipeline (post-processing: CRT, scanlines, cel-shade)
+- Mod packaging and distribution
+
+### Store/Community (future)
+- Mod browsing, rating, sharing
+- User profiles, collections
+- Featured mods, trending
+
+## Canon
+
+1. **Accuracy before speed.** A fast emulator that renders wrong is a failed product.
+2. **Determinism.** Same ROM + same input = same output. Always. This is what makes mods reproducible.
+3. **The emulator is the substrate; the platform is the product.** The mod ecosystem is what separates us from mGBA.
+4. **Visual identity is non-negotiable.** Every surface reads as Spider-Verse × Jet Set Radio.
+5. **No kernel type exists because a target made it convenient.** The emulator state is the source of truth.
+6. **Everything is a loadable.** Mods, shaders, palettes ship as data through registries.
+7. **Space is conserved.** The interface holds still while the game moves.
+
+## Decisions
+
+| ID | Decision | Status | Confidence |
+|---|---|---|---|
+| D1 | TypeScript for kernel (with Rust/WASM future path) | agreed | 0.9 |
+| D2 | Canvas 2D first, WebGL second, WebGPU third | agreed | 0.85 |
+| D3 | ARM7TDMI interpreter first, JIT later | agreed | 0.9 |
+| D4 | Spider-Verse × Jet Set Radio visual identity | agreed | 0.95 |
+| D5 | Mod system as core feature, not afterthought | agreed | 0.9 |
+| D6 | OpenSpec spec-driven workflow | agreed | 0.95 |
+| D7 | Three roles: scholar, teacher, student — never mixed | agreed | 0.9 |
+| D8 | Cycle-accurate PPU for compatibility | agreed | 0.8 |
+
+## Roadmap
+
+### Phase 1: CPU Core (Foundation)
+- [ ] ARM7TDMI instruction decoder
+- [ ] ARM mode instruction set
+- [ ] Thumb mode instruction set
+- [ ] Register file (CPSR, SPSR, banked registers)
+- [ ] Pipeline modeling (3-stage)
+- [ ] Exception/interrupt handling
+- [ ] CPU test suite (armwrestler, fuzzicks)
+
+### Phase 2: PPU (The Screen)
+- [ ] Display control registers
+- [ ] Background modes 0-5
+- [ ] Sprite rendering (OAM, affine, mosaic)
+- [ ] Windowing
+- [ ] Color effects (alpha blend, brightness)
+- [ ] PPU test suite (mGBA test frames)
+
+### Phase 3: Cartridge + ROM Loading
+- [ ] ROM mapping and reading
+- [ ] SRAM save data
+- [ ] EEPROM save data
+- [ ] Flash save data
+- [ ] RTC (real-time clock)
+- [ ] ROM info extraction
+
+### Phase 4: APU (The Ears)
+- [ ] Square wave channels (1, 2)
+- [ ] Wave channel (3)
+- [ ] Noise channel (4)
+- [ ] DMA audio (FIFO A, FIFO B)
+- [ ] Mixing and output
+
+### Phase 5: DMA + Timers
+- [ ] 4 DMA channels (immediate, V-blank, H-blank, FIFO)
+- [ ] 4 timers (cascadable, IRQ on overflow)
+
+### Phase 6: Input
+- [ ] GBA button mapping (A, B, L, R, Start, Select, D-pad)
+- [ ] Keyboard mapping
+- [ ] Gamepad API support
+
+### Phase 7: UI Shell
+- [ ] Spider-Verse × Jet Set Radio interface
+- [ ] ROM browser with halftone thumbnails
+- [ ] Settings panel
+- [ ] Debugger (CPU, PPU, memory)
+- [ ] Save state UI
+
+### Phase 8: Mod System
+- [ ] ROM patching (IPS/UPS/BPS)
+- [ ] Texture replacement pipeline
+- [ ] Code injection hooks
+- [ ] Shader pipeline
+- [ ] Mod packaging format
+
+### Phase 9: Store/Community
+- [ ] Mod browser
+- [ ] User profiles
+- [ ] Rating system
+- [ ] Featured content
+
+## Game Ladder — Compatibility Targets
+
+These games are the compatibility test suite. Each must boot and play:
+
+1. **Pokémon Emerald** — the mass-market test (save data, RTC)
+2. **The Legend of Zelda: The Minish Cap** — sprite-heavy, affine transforms
+3. **Metroid Fusion** — mode transitions, alpha blending
+4. **Advance Wars** — tile-heavy, windowing
+5. **Castlevania: Aria of Sorrow** — sprite effects, mosaic
+6. **Golden Sun** — color effects, 3D elements
+7. **Fire Emblem** — complex UI, text rendering
+8. **Mario & Luigi: Superstar Saga** — sprite scaling, effects
+9. **WarioWare, Inc.** — rapid mode transitions
+10. **Final Fantasy Tactics Advance** — complex scenes, alpha
+
+## Journey
+
+| Date | Event |
+|---|---|
+| 2026-08-18 | Factory pattern applied. CLAUDE.md, AGENTS.md, FACTORY.md written. First OpenSpec: CPU core. |
+
+## Falsifiers
+
+The product has failed when:
+- A game on the game ladder doesn't boot
+- A game boots but renders incorrectly
+- The mod system can't load a simple IPS patch
+- The visual identity reads as generic, not Spider-Verse × Jet Set Radio
+- The emulator isn't deterministic (same input ≠ same output)
+- A user can't figure out how to load a ROM within 30 seconds
+- Mods break between versions (no backward compatibility)
+
+## Open Gates
+
+- User review of visual identity direction (after Phase 7 first pass)
+- User choice: web-first or desktop-first deployment
+- User choice: open source license
+- User choice: monetization model (free with paid mods? subscription? one-time?)
