@@ -1,49 +1,35 @@
 # GBA Factory
 
-A Game Boy Advance emulator with a mod ecosystem, wrapped in a Spider-Verse × Jet Set Radio visual identity.
+Game Boy Advance emulator core under construction, gated by an ARM7TDMI test suite.
 
-## Status
+**Reviewed 2026-11-27** · 2026-08-20 → 2026-08-20 · 1 commit
 
-Phase 1: CPU Core — ARM7TDMI implementation in progress.
+- **What it is** — GBA emulator scaffold with ARM7TDMI CPU work, a mod system, and a Spider-Verse × Jet Set Radio shell
+- **Focus** — Make each emulator subsystem provable before the next one starts
+- **Learning outcome** — Watch an instruction decoder grow against reference tests instead of a demo ROM
+- **Innovation** — Every non-trivial change opens an OpenSpec change before code, so the gate record stays ahead of the implementation
+- **Build** — one-day build, 1 commit
 
-## Quick Start
+## Screenshots / evidence
+
+`./status.sh` — phase and gate queue at review time (excerpt):
+
+```
+  GBA Factory — Status
+═══════════════════════════════════════════════════
+
+── Current Phase ──
+  Phase 1: CPU Core (Foundation)
+```
+
+## Run
 
 ```bash
-# Check status
 ./status.sh
-
-# Run tests
 ./v test
-
-# Run verification
 ./verify.sh
 ```
 
-## Architecture
+## Details
 
-```
-gba-factory/
-  kernel/          — emulator core
-    cpu/           — ARM7TDMI CPU
-    ppu/           — picture processing unit
-    apu/           — audio processing unit
-    mmu/           — memory management unit
-  ui/              — interface (Spider-Verse × Jet Set Radio)
-    chrome/        — application chrome
-    artboard/      — emulator screen
-    palette/       — color management
-  ds/              — design system tokens
-  mods/            — mod system
-  store/           — community features
-  openspec/        — specs and changes
-  DOCS/            — records
-  tasks/           — factory state
-```
-
-## Factory
-
-This project is built by the factory pattern — `CLAUDE.md` is the law, `DOCS/FACTORY.md` is the mechanism. Every non-trivial change opens an OpenSpec change before code is touched.
-
-## License
-
-MIT
+CPU tests run via `node --experimental-strip-types --test kernel/cpu/cpu-tests.ts`; Vite serves the UI on port 8011
